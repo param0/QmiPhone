@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType><AssemblyName>CerroPhone</AssemblyName><RootNamespace>CerroPhone</RootNamespace>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework><TargetPlatformMinVersion>10.0.22000.0</TargetPlatformMinVersion>
+    <RuntimeIdentifier>win-arm64</RuntimeIdentifier><Platforms>ARM64</Platforms><Platform>ARM64</Platform>
+    <UseWinUI>true</UseWinUI><EnableMsixTooling>true</EnableMsixTooling><WindowsPackageType>None</WindowsPackageType><WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <SelfContained>true</SelfContained><PublishReadyToRun>true</PublishReadyToRun><SatelliteResourceLanguages>en</SatelliteResourceLanguages><InvariantGlobalization>false</InvariantGlobalization>
+    <ImplicitUsings>enable</ImplicitUsings><Nullable>disable</Nullable><LangVersion>latest</LangVersion><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants><ApplicationManifest>app.manifest</ApplicationManifest><ApplicationIcon>phone.ico</ApplicationIcon><DebugType>none</DebugType><NoWarn>CS0649;CA1416;CS4014</NoWarn>
+  </PropertyGroup>
+  <ItemGroup><PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" /><Content Include="phone.ico" CopyToOutputDirectory="PreserveNewest" /></ItemGroup>
+</Project>
