@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QmiPhone · WinUI 3 Phone & SMS dialer for Qualcomm QMI modems</title>
+<meta name="description" content="Native Windows WinUI 3 Phone & SMS dialer for Qualcomm QMI cellular modems: calls, SMS threads, contacts, call history and background tray mode (ARM64).">
+<meta property="og:title" content="QmiPhone — WinUI 3 Phone & SMS dialer for Qualcomm QMI modems">
+<meta property="og:image" content="https://param0.github.io/QmiPhone/img/keypad-en.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%2312893f'/%3E%3Cpath d='M8.5 7l2 3.2-1.4 1.3c.7 2 2.4 3.7 4.4 4.4l1.3-1.4 3.2 2c0 1.2-1.2 2-2.5 2C10.5 18.5 6.5 14.5 6 9.5 6 8.2 7.2 7 8.5 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demo.css">
+<style>:root:not([data-lang=ru]) [lang=ru]:not(html), :root[data-lang=ru] [lang=en]:not(html) { display: none; }</style>
+<script>
+(() => { const r = document.documentElement, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, q = new URLSearchParams(location.search).get("lang");
+  r.dataset.lang = r.lang = (q || get("lang") || navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"; r.dataset.theme = get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
+</script>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <b>QmiPhone</b>
+  <nav><a href="#try"><span lang="ru">Попробовать</span><span lang="en">Try it</span></a><a href="#story"><span lang="ru">История</span><span lang="en">Story</span></a><a href="#look"><span lang="ru">Снимки</span><span lang="en">Pictures</span></a><a href="#inside"><span lang="ru">Подробности</span><span lang="en">Details</span></a><a href="#get"><span lang="ru">Скачать</span><span lang="en">Download</span></a><a href="#faq"><span lang="ru">Вопросы</span><span lang="en">Questions</span></a></nav>
+  <button type="button" id="lang"><span lang="ru">English</span><span lang="en">Русский</span></button>
+  <button type="button" id="theme" aria-label="Theme"><svg class="i" viewBox="0 0 24 24"><path d="M19.5 14.2A8 8 0 0 1 9.8 4.5a8 8 0 1 0 9.7 9.7z"/></svg></button>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <h1><span lang="ru">QmiPhone: звонки и SMS в Windows</span><span lang="en">QmiPhone: calls and SMS on Windows</span></h1>
+  <p class="lead soft" lang="ru">Нативная звонилка на WinUI 3 для устройств с Windows и сотовым модемом Qualcomm QMI: набор номера, входящие и исходящие вызовы, переписка по SMS, контакты и работа в фоне.</p><p class="lead soft" lang="en">A native WinUI 3 Phone and SMS dialer for Windows devices with a Qualcomm QMI cellular modem: keypad, voice calls, SMS conversations, contacts and background tray mode.</p>
+  <div class="acts"><a class="btn main" href="#get"><span lang="ru">Скачать</span><span lang="en">Download</span></a><a class="btn" href="#try"><span lang="ru">Попробовать здесь</span><span lang="en">Try it here</span></a><a class="btn" href="https://github.com/param0/QmiPhone">GitHub</a></div>
+</div></header>
+
+<main class="wrap">
+<section id="try" style="padding-top:28px">
+  <div id="demo" class="demo phone" tabindex="0"></div>
+  <p class="hint" lang="ru">Наберите номер (работают звуки DTMF и клавиатура), нажмите зелёную кнопку вызова, загляните в «Недавние» или напишите ответ в «Сообщениях».</p><p class="hint" lang="en">Dial a number (DTMF tones and your keyboard work), press the green call button, check Recents, or send a message in Messages.</p>
+</section>
+
+<section id="story">
+  <h2><span lang="ru">Телефон внутри настольной Windows</span><span lang="en">A real phone inside desktop Windows</span></h2>
+  <p class="soft" lang="ru">В обычной Windows нет встроенной звонилки для сотовых модемов. QmiPhone общается с модемом напрямую по протоколу QMI — без костылей, браузера и облачных сервисов.</p><p class="soft" lang="en">Desktop Windows does not ship with a cellular phone app. QmiPhone speaks directly to the Qualcomm modem over QMI — no browser wrapper, no cloud bridge.</p>
+  <div class="stories">
+<div><h3><span lang="ru">Настоящие звонки через модем</span><span lang="en">Real calls straight through the modem</span></h3><p lang="ru">Когда приходит вызов, QmiPhone просыпается из трея, включает экран, показывает крупную карточку абонента и даёт ответить, сбросить или отправить быстрый SMS-ответ одним касанием. Во время разговора под рукой выключение микрофона, громкая связь, регулировка громкости и тональный набор (DTMF) для голосовых меню.</p><p lang="en">When a call arrives, QmiPhone wakes from the tray, turns on the screen, shows a clean caller card and lets you answer, decline or send a quick SMS reply in one tap. During a call you have mute, speakerphone, volume control and a DTMF keypad for voice menus.</p></div>
+<div><h3><span lang="ru">SMS-чаты и контакты под рукой</span><span lang="en">SMS threads and local contacts</span></h3><p lang="ru">Сообщения собираются в привычные диалоги по контактам, приходят даже когда окно закрыто и сохраняются локально. Контакты можно завести прямо в приложении — имена сразу подставляются в историю вызовов, SMS и карточки входящих.</p><p lang="en">Messages are grouped into regular conversation threads, arrive even when the window is closed, and stay stored locally. Contacts live right in the app so names show up automatically in call history, chats and incoming call cards.</p></div>
+<div><h3><span lang="ru">Дружба с играми и полноэкранными окнами</span><span lang="en">Plays nicely with games and full-screen apps</span></h3><p lang="ru">Если рядом запущен WinBar из комплекта WinDeck, входящий звонок или SMS выплывает аккуратной верхней плашкой поверх игры, не сворачивая её на рабочий стол. А в обычном режиме работает как родное приложение Windows 11 на WinUI 3.</p><p lang="en">When paired with WinBar from WinDeck, incoming calls and SMS appear as a compact top banner over games without kicking you to the desktop. Otherwise it sits quietly in the tray and looks like a built-in Windows 11 WinUI 3 app.</p></div>
+  </div>
+</section>
+
+<section id="look">
+  <h2><span lang="ru">Снимки настоящей программы</span><span lang="en">Pictures of the real program</span></h2>
+  <p class="soft" lang="ru">Настоящие экраны приложения QmiPhone на Windows 11 ARM64. Нажмите на любой снимок, чтобы приблизить.</p><p class="soft" lang="en">Real screenshots of QmiPhone running on Windows 11 ARM64. Click any picture to enlarge.</p>
+  <div class="shots ">
+<button type="button" class="full" data-full><img lang="ru" src="img/keypad-ru.webp" loading="lazy" alt=""><img lang="en" src="img/keypad-en.webp" loading="lazy" alt=""><span><span lang="ru">Экран набора номера с кнопкой добавления контакта</span><span lang="en">Dial pad with quick add-to-contacts button</span></span></button>
+<button type="button" class="full" data-full><img lang="ru" src="img/incoming-ru.webp" loading="lazy" alt=""><img lang="en" src="img/incoming-en.webp" loading="lazy" alt=""><span><span lang="ru">Входящий вызов: ответить, сбросить или отправить SMS</span><span lang="en">Incoming call: answer, decline or reply with an SMS</span></span></button>
+<button type="button" class="full" data-full><img lang="ru" src="img/talk-ru.webp" loading="lazy" alt=""><img lang="en" src="img/talk-en.webp" loading="lazy" alt=""><span><span lang="ru">Активный разговор: микрофон, тональный набор, громкая связь и громкость</span><span lang="en">Active call: mute, keypad, speakerphone and volume slider</span></span></button>
+<button type="button" class="full" data-full><img lang="ru" src="img/chat-ru.webp" loading="lazy" alt=""><img lang="en" src="img/chat-en.webp" loading="lazy" alt=""><span><span lang="ru">Переписка по SMS с быстрым звонком прямо из диалога</span><span lang="en">SMS conversation thread with one-tap calling from the header</span></span></button>
+<button type="button" class="full" data-full><img lang="ru" src="img/recents-ru.webp" loading="lazy" alt=""><img lang="en" src="img/recents-en.webp" loading="lazy" alt=""><span><span lang="ru">Журнал входящих, исходящих и пропущенных звонков</span><span lang="en">History of incoming, outgoing and missed calls</span></span></button>
+<button type="button" class="full" data-full><img lang="ru" src="img/settings-ru.webp" loading="lazy" alt=""><img lang="en" src="img/settings-en.webp" loading="lazy" alt=""><span><span lang="ru">Параметры: мелодия, вибрация, пробуждение экрана и быстрые ответы</span><span lang="en">Settings: ringtone, vibration, wake on call and quick replies</span></span></button>
+  </div>
+</section>
+
+<section id="inside">
+  <h2><span lang="ru">Подробности</span><span lang="en">Details</span></h2>
+  <ul class="facts">
+<li><span lang="ru">Интерфейс на WinUI 3 / Windows App SDK: нативная тёмная тема Windows 11, плавная прокрутка и крупная сенсорная вёрстка</span><span lang="en">WinUI 3 / Windows App SDK interface: native Windows 11 dark theme, touch-friendly controls</span></li>
+<li><span lang="ru">Работает напрямую с Qualcomm QMI Voice и WMS (SMS) через локальный модемный драйвер</span><span lang="en">Talks directly to Qualcomm QMI Voice and WMS (SMS) through the local modem driver</span></li>
+<li><span lang="ru">Фоновый режим в области уведомлений: принимает звонки и SMS при закрытом окне</span><span lang="en">Background tray mode: receives calls and messages even when the main window is closed</span></li>
+<li><span lang="ru">Тональный набор DTMF во время вызова, переключение динамика, выключение микрофона</span><span lang="en">In-call DTMF keypad, speakerphone toggle and microphone mute</span></li>
+<li><span lang="ru">Настраиваемые шаблоны быстрых SMS-ответов при отклонении звонка</span><span lang="en">Editable quick-reply SMS templates when declining a call</span></li>
+<li><span lang="ru">Интерфейс на русском и английском языках</span><span lang="en">Russian and English interface</span></li>
+  </ul>
+</section>
+
+<section id="get">
+  <h2><span lang="ru">Скачать</span><span lang="en">Download</span></h2>
+  <p class="soft" lang="ru">Самодостаточная сборка Windows ARM64 — .NET и Windows App Runtime уже упакованы внутрь архива.</p><p class="soft" lang="en">Self-contained Windows ARM64 build — .NET and the Windows App Runtime are already bundled inside.</p>
+  <div class="get">
+<a href="https://github.com/param0/QmiPhone/releases/latest"><b>QmiPhone-arm64.zip</b><span><span lang="ru">Готовое приложение для устройств на Windows 11 ARM64 с модемом Qualcomm QMI</span><span lang="en">Ready-to-run app for Windows 11 ARM64 devices with a Qualcomm QMI modem</span></span></a>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 style="margin-bottom:20px"><span lang="ru">Вопросы</span><span lang="en">Questions</span></h2>
+  <div class="faq">
+<details><summary><span lang="ru">На каких устройствах работает QmiPhone?</span><span lang="en">Which devices does QmiPhone work on?</span></summary><p lang="ru">На любом устройстве с Windows ARM64, где поднят интерфейс модема Qualcomm QMI (например, nubia Z60 Ultra с драйвером nxmss из основного проекта).</p><p lang="en">Any Windows ARM64 device exposing a Qualcomm QMI modem interface (such as the nubia Z60 Ultra with the nxmss driver from the main project).</p></details>
+<details><summary><span lang="ru">Нужен ли интернет для звонков и SMS?</span><span lang="en">Does it need internet for calls and SMS?</span></summary><p lang="ru">Нет. Это обычная сотовая связь и SMS через SIM-карту и модем телефона — никаких сторонних серверов.</p><p lang="en">No. Calls and SMS go directly over your SIM card and the cellular modem, with no third-party servers.</p></details>
+<details><summary><span lang="ru">Где хранятся контакты, история и переписка?</span><span lang="en">Where are contacts, call history and messages stored?</span></summary><p lang="ru">Только локально в папке данных пользователя на устройстве. Приложение никуда ничего не отправляет.</p><p lang="en">Strictly locally in your user data folder on the device. Nothing is sent anywhere.</p></details>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><a href="https://github.com/param0/QmiPhone"><span lang="ru">Исходники</span><span lang="en">Sources</span></a><a href="https://param0.github.io/Nubia-Z60-Ultra-Windows/">nubia Z60 Ultra</a><a href="https://param0.github.io/WinDeck/">WinDeck</a><a href="https://param0.github.io/PartBridge/">PartBridge</a><span><span lang="ru">Локальная звонилка без облака и телеметрии.</span><span lang="en">Local dialer with no cloud and no telemetry.</span></span></div></footer>
+<dialog class="view" id="view"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script src="site.js"></script>
+<script src="common.js"></script>
+<script src="qmiphone.js"></script>
+</body>
+</html>
