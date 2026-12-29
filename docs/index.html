@@ -15,6 +15,7 @@
 (() => { const r = document.documentElement, get = k => { try { return localStorage.getItem(k); } catch { return null; } }, q = new URLSearchParams(location.search).get("lang");
   r.dataset.lang = r.lang = (q || get("lang") || navigator.language || "").toLowerCase().startsWith("ru") ? "ru" : "en"; r.dataset.theme = get("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); })();
 </script>
+<style id="tone">:root { --c1: #34c98a; --c2: #2b9dff; --c3: #7a5cff; }</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
